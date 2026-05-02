@@ -1,44 +1,60 @@
-const navToggle = document.querySelector('.nav-toggle');
-const navMenu = document.querySelector('#nav-menu');
-const themeToggle = document.querySelector('.theme-toggle');
-const savedTheme = localStorage.getItem('portfolio-theme');
+/* Andrew Gallegos Garcia portfolio.
+   Lightweight, no framework. */
 
-if (savedTheme) {
-  document.documentElement.dataset.theme = savedTheme;
-}
+(function () {
+  // Sticky header style on scroll
+  const header = document.querySelector('.site-header');
+  const onScroll = () => {
+    if (!header) return;
+    if (window.scrollY > 8) header.classList.add('is-scrolled');
+    else header.classList.remove('is-scrolled');
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
 
-if (navToggle && navMenu) {
-  navToggle.addEventListener('click', () => {
-    const isOpen = navMenu.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', String(isOpen));
-  });
-}
+  // Mobile menu toggle
+  const toggle = document.querySelector('.nav-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  if (toggle && mobileNav) {
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      if (open) {
+        mobileNav.setAttribute('hidden', '');
+      } else {
+        mobileNav.removeAttribute('hidden');
+      }
+    });
+    // Close menu on link click
+    mobileNav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        toggle.setAttribute('aria-expanded', 'false');
+        mobileNav.setAttribute('hidden', '');
+      });
+    });
+  }
 
-if (themeToggle) {
-  themeToggle.addEventListener('click', () => {
-    const current = document.documentElement.dataset.theme;
-    const next = current === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    localStorage.setItem('portfolio-theme', next);
-  });
-}
+  // Tag every section + figure for scroll-triggered fade
+  const fadeTargets = document.querySelectorAll(
+    'section, .case__section, .case__fig, .case__fig-grid figure, .work-item, .featured-card, .finding'
+  );
+  fadeTargets.forEach(el => el.classList.add('fade-up'));
 
-document.querySelectorAll('.nav-menu a').forEach((link) => {
-  link.addEventListener('click', () => {
-    navMenu?.classList.remove('open');
-    navToggle?.setAttribute('aria-expanded', 'false');
-  });
-});
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-
-document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-
-document.querySelector('#year').textContent = new Date().getFullYear();
+  // IntersectionObserver fallback-safe
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.04 }
+    );
+    fadeTargets.forEach(el => io.observe(el));
+  } else {
+    fadeTargets.forEach(el => el.classList.add('is-in'));
+  }
+})();

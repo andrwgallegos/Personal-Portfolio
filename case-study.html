@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Case Study: Rethinking the Expedia Booking Flow · Andrew Gallegos Garcia</title>
+  <meta name="description" content="A 7-week redesign of Expedia's stay-booking experience: critique, sketches, wireframes, high-fidelity prototype, responsive HTML/CSS/JS build, with five rounds of usability testing." />
+  <meta name="theme-color" content="#0e0e0c" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Case Study: Rethinking the Expedia Booking Flow" />
+  <meta property="og:description" content="A 7-week redesign of Expedia's stay-booking experience by Andrew Gallegos Garcia." />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="images/case-study/07-prototype-1.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314140f'/%3E%3Ctext x='16' y='21' font-family='ui-monospace,SFMono-Regular,Menlo,monospace' font-size='10' font-weight='500' text-anchor='middle' fill='%23f7f4ee' letter-spacing='0.5'%3EAGG%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="case-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Home">
+      <span class="brand__mark" aria-hidden="true">AGG</span>
+      <span class="brand__name">Andrew Gallegos Garcia</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="nav-cta" href="case-study.html" aria-current="page">Case Study</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="case-study.html">Case Study</a>
+    </div>
+  </header>
+
+  <main id="main" class="case">
+    <!-- HEADER -->
+    <header class="case__hero">
+      <p class="case__crumbs"><a href="index.html">Home</a> <span aria-hidden="true">/</span> Case Study</p>
+      <span class="kicker">UX / HCI · Front-end · 2026</span>
+      <h1 class="case__title">Rethinking the Expedia booking flow.</h1>
+      <p class="case__deck">
+        A seven-week, end-to-end redesign of Expedia.com's stay-booking experience,
+        moving from heuristic critique through paper sketches, wireframes, a high-fidelity
+        Figma prototype, and a fully responsive HTML/CSS/JS implementation with
+        client-side search and micro-interactions.
+      </p>
+
+      <dl class="case__meta">
+        <div><dt>Role</dt><dd>UX research, IA, front-end implementation</dd></div>
+        <div><dt>Team</dt><dd>4 (Group 7, ITIS 3300 / 4180)</dd></div>
+        <div><dt>Duration</dt><dd>7 weeks (Spring 2026)</dd></div>
+        <div><dt>Stack</dt><dd>Figma · HTML · CSS · JavaScript</dd></div>
+        <div><dt>Live build</dt><dd><a href="https://github.com/andrwgallegos/TravelWebsite" target="_blank" rel="noopener">github.com/andrwgallegos/TravelWebsite</a></dd></div>
+      </dl>
+    </header>
+
+    <!-- TOC -->
+    <nav class="case__toc" aria-label="On this page">
+      <ol>
+        <li><a href="#problem">01. The Problem</a></li>
+        <li><a href="#critique">02. Heuristic Critique</a></li>
+        <li><a href="#sketches">03. Sketches &amp; Concept</a></li>
+        <li><a href="#peer-test">04. Peer Testing</a></li>
+        <li><a href="#wireframes">05. Wireframes</a></li>
+        <li><a href="#wf-test">06. Wireframe Testing</a></li>
+        <li><a href="#prototype">07. High-Fidelity Prototype</a></li>
+        <li><a href="#proto-test">08. Prototype Testing</a></li>
+        <li><a href="#build">09. Build &amp; Responsive Eval</a></li>
+        <li><a href="#interactions">10. Search &amp; Micro-Interactions</a></li>
+        <li><a href="#outcome">11. Outcome &amp; Reflection</a></li>
+      </ol>
+    </nav>
+
+    <!-- 01 PROBLEM -->
+    <section class="case__section" id="problem">
+      <span class="case__num">01</span>
+      <h2>The problem</h2>
+      <p class="lead">
+        Expedia's stay-booking experience works, but it leaks trust at the seams.
+        In our heuristic walkthrough we kept tripping over the same things: pricing
+        language that shifted between pages, filters whose state was unclear,
+        ad units that blended into search results, and a "+" button on the Trips
+        page that nobody could explain.
+      </p>
+      <p>
+        These aren't catastrophic bugs. They're the small, recurring frictions
+        that make first-time users hesitate. Our redesign targeted three usability
+        debts specifically:
+      </p>
+      <ol class="num-list">
+        <li><strong>Inconsistent pricing language</strong> across home, search, and checkout, making it hard to verify the total commitment.</li>
+        <li><strong>Poor visibility of filter state</strong>. Users couldn't tell what was active, what was applied, or how to clear a filter.</li>
+        <li><strong>Limited control when editing booking details</strong>. The path back to "change my dates" was buried behind unclear iconography.</li>
+      </ol>
+      <p>
+        Who it affected: <strong>first-time and infrequent travelers</strong>,
+        exactly the users with the lowest tolerance for ambiguity and the
+        highest cost-of-error.
+      </p>
+    </section>
+
+    <!-- 02 CRITIQUE -->
+    <section class="case__section" id="critique">
+      <span class="case__num">02</span>
+      <h2>Heuristic critique</h2>
+      <p>
+        Working from Nielsen's heuristics, we walked the live Expedia site as
+        first-time users would. The biggest violations clustered around three
+        heuristics: <em>Consistency &amp; standards</em>, <em>Visibility of system
+        status</em>, and <em>User control &amp; freedom</em>.
+      </p>
+
+      <div class="callout">
+        <p class="callout__label">Key visual problems we flagged</p>
+        <ul>
+          <li>Icon styles drift between sections (filled, outline, custom).</li>
+          <li>Ad spacing too tight against listings, making it easy to confuse promotion with content.</li>
+          <li>Hotel deal grids on domestic destination pages feel visually crowded.</li>
+          <li>Subheadings sometimes detach from their associated content blocks.</li>
+        </ul>
+      </div>
+
+      <p>
+        These problems became the specific scope for our redesign: one critique,
+        one set of design goals, one test plan. No scope creep into rewriting
+        the entire site.
+      </p>
+    </section>
+
+    <!-- 03 SKETCHES -->
+    <section class="case__section" id="sketches">
+      <span class="case__num">03</span>
+      <h2>Sketches &amp; design concept</h2>
+      <p>
+        Before opening Figma, we sketched on paper. The goal was to translate the
+        critique into <strong>five key screens</strong> (Home, Search Results,
+        Checkout, Trips, and Help Center) without committing to visual style yet.
+        This kept the conversation about <em>structure</em> instead of typography.
+      </p>
+
+      <div class="callout">
+        <p class="callout__label">Design concept (one paragraph)</p>
+        <p>
+          Standardize terminology and icons. Keep important actions visible
+          throughout the search flow. Surface relevant content earlier. Give the
+          user instant validation feedback to prevent errors. Build for
+          accessibility (high-contrast text, keyboard navigation, dark mode)
+          from the start, not as a retrofit.
+        </p>
+      </div>
+
+      <figure class="case__fig">
+        <img src="images/case-study/03-sketch-1.jpg" alt="Hand-drawn paper sketch of the redesigned Expedia home page showing search bar, trending destinations, and featured listings." loading="lazy" />
+        <figcaption>Home page sketch: search bar prominence, clearer "trending" labeling, and breathing room around hotel cards.</figcaption>
+      </figure>
+
+      <div class="case__fig-grid case__fig-grid--2">
+        <figure>
+          <img src="images/case-study/03-sketch-2.jpg" alt="Sketch of the search results page with left-side filters, listing cards, and bundling area." loading="lazy" />
+          <figcaption>Search results: filters anchored left, listings dominant.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/case-study/03-sketch-3.jpg" alt="Sketch of the checkout form with grouped sections and a hotel summary card." loading="lazy" />
+          <figcaption>Checkout: grouped form sections, persistent summary card.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/case-study/03-sketch-4.jpg" alt="Sketch of the Trips page showing booked and saved cards." loading="lazy" />
+          <figcaption>Trips: same card language as Home for visual consistency.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/case-study/03-sketch-5.jpg" alt="Sketch of the Help Center page with search and category tiles." loading="lazy" />
+          <figcaption>Help Center: search-first, then categorized topic tiles.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 04 PEER TEST -->
+    <section class="case__section" id="peer-test">
+      <span class="case__num">04</span>
+      <h2>Peer testing the sketches</h2>
+      <p>
+        We ran <strong>five participants</strong> through the paper prototype with
+        five tasks each. They could complete every task, but they hesitated
+        in the <em>same places</em>. That was the signal.
+      </p>
+
+      <div class="findings">
+        <div class="finding">
+          <h4>The "+" button on Trips</h4>
+          <p>Multiple users stopped to ask what it did. We renamed it <strong>"Add Trip"</strong>.</p>
+        </div>
+        <div class="finding">
+          <h4>"Links" label in Help Center</h4>
+          <p>Read as confusing. Renamed <strong>"Helpful Resources"</strong>.</p>
+        </div>
+        <div class="finding">
+          <h4>Filter state ambiguity</h4>
+          <p>"I want it to <em>stay</em> when I click it." Added active-state highlights and a clear ✕ to remove.</p>
+        </div>
+        <div class="finding">
+          <h4>Ads bleeding into listings</h4>
+          <p>P3 and P4 both flagged this. We moved ads into a dedicated carousel section.</p>
+        </div>
+        <div class="finding">
+          <h4>Site identity at the home page</h4>
+          <p>Several users read the home page as "a search engine," not a booking platform. We added stronger branding language and a step-by-step indicator.</p>
+        </div>
+        <div class="finding">
+          <h4>Pricing inconsistency</h4>
+          <p>Standardized as <strong>"$###.## per night"</strong> with total stay price beneath in smaller text.</p>
+        </div>
+      </div>
+
+      <p>
+        Each finding became a documented <em>change with reasoning</em>, not
+        just "we updated it." That mapping became the input to the next phase.
+      </p>
+    </section>
+
+    <!-- 05 WIREFRAMES -->
+    <section class="case__section" id="wireframes">
+      <span class="case__num">05</span>
+      <h2>Wireframes: desktop &amp; mobile</h2>
+      <p>
+        Grayscale only. No color, no branding, no real images. The wireframes had
+        to argue for themselves on layout and hierarchy alone. If a screen needed
+        color to be readable, it wasn't structurally sound.
+      </p>
+
+      <div class="case__fig-grid case__fig-grid--3">
+        <figure>
+          <img src="images/case-study/05-wireframe-home.png" alt="Desktop wireframe of the redesigned home page." loading="lazy" />
+          <figcaption>Home, desktop.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/case-study/05-wireframe-search.png" alt="Desktop wireframe of the search results page with anchored filters." loading="lazy" />
+          <figcaption>Search results, desktop.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/case-study/05-wireframe-checkout.png" alt="Desktop wireframe of the checkout form with grouped sections and a persistent hotel summary card." loading="lazy" />
+          <figcaption>Checkout: grouped fields + persistent summary.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/case-study/05-wireframe-trips.png" alt="Desktop wireframe of the Trips page using the same card language as the home page." loading="lazy" />
+          <figcaption>Trips: same card language as Home.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/case-study/05-wireframe-help.png" alt="Desktop wireframe of the Help Center with search bar and categorized resources." loading="lazy" />
+          <figcaption>Help Center: search-first, then categorized.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/case-study/05-wireframe-mobile-1.png" alt="Mobile wireframe of the home page with dark-mode variant." loading="lazy" />
+          <figcaption>Mobile home: light + dark mode planned from the start.</figcaption>
+        </figure>
+      </div>
+
+      <figure class="case__fig">
+        <img src="images/case-study/05-wireframe-mobile-2.png" alt="Mobile wireframe sequence showing checkout, trips, and help center in dark mode." loading="lazy" />
+        <figcaption>Mobile dark-mode wireframes: checkout, trips, help center.</figcaption>
+      </figure>
+
+      <p>
+        Two structural decisions earned their place in this round: the
+        <strong>"+" to labeled tab</strong> swap on the Trips page, and a
+        <strong>persistent hotel summary card</strong> on the right of the
+        checkout form, so editing details never means losing the price context.
+      </p>
+    </section>
+
+    <!-- 06 WIREFRAME TESTING -->
+    <section class="case__section" id="wf-test">
+      <span class="case__num">06</span>
+      <h2>Wireframe testing &amp; revision</h2>
+      <p>
+        We tested the grayscale Figma prototype with <strong>four participants</strong>,
+        rotating facilitator and note-taker roles each session. We tracked
+        click paths, hesitations, errors, and verbal confusion. Two issues
+        recurred across sessions, and recurrence is what makes a finding worth
+        acting on.
+      </p>
+
+      <div class="case__fig-grid case__fig-grid--3">
+        <figure>
+          <img src="images/case-study/06-revision-1.png" alt="Revised wireframe showing the renamed Help Center label in the navigation bar." loading="lazy" />
+          <figcaption>Renamed "Support" to "Help Center."</figcaption>
+        </figure>
+        <figure>
+          <img src="images/case-study/06-revision-2.png" alt="Revised Trips page with sign-in redirect for unauthenticated users." loading="lazy" />
+          <figcaption>Trips now redirects unauthenticated users to sign-in.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/case-study/06-revision-3.png" alt="Revised Help Center with categorized topics and a search bar." loading="lazy" />
+          <figcaption>Help Center: search-first + categorized topics.</figcaption>
+        </figure>
+      </div>
+
+      <div class="changelog">
+        <h3>What changed, and why</h3>
+        <table>
+          <thead><tr><th>Issue</th><th>Evidence</th><th>Revision</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Help-area labeling</td>
+              <td>Testers 1, 3, 4 hesitated; some asked aloud "where's the help center?"</td>
+              <td>Renamed <strong>Support</strong> to <strong>Help Center</strong>.</td>
+            </tr>
+            <tr>
+              <td>Trips page interactivity</td>
+              <td>Testers expected to sign in before viewing trips; system didn't prompt.</td>
+              <td>Added <strong>auth redirect</strong>: opening Trips while signed out routes to sign-in, then back to Trips.</td>
+            </tr>
+            <tr>
+              <td>Help content structure</td>
+              <td>Testers wanted FAQs, categories, search.</td>
+              <td>Organized into <strong>Booking, Payments, Account, Policies</strong> + in-page search.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Lower-priority issues (occasional filter mis-clicks) were noted but
+        deprioritized, since they didn't recur across sessions and changing
+        them would have introduced new uncertainty into a design that was
+        otherwise testing well.
+      </p>
+    </section>
+
+    <!-- 07 PROTOTYPE -->
+    <section class="case__section" id="prototype">
+      <span class="case__num">07</span>
+      <h2>High-fidelity interactive prototype</h2>
+      <p>
+        With the structural questions settled, we moved to type, color, and
+        motion. The Figma prototype added four behaviors we needed to test
+        before code: search suggestions, a checkout error and success flow, a
+        loading state on logo navigation, and a mobile dark-mode toggle.
+      </p>
+
+      <figure class="case__fig">
+        <img src="images/case-study/07-prototype-1.png" alt="High-fidelity prototype overview showing all key screens and their connections." loading="lazy" />
+        <figcaption>Prototype sitemap: every connection demoable in Figma.</figcaption>
+      </figure>
+
+      <div class="case__fig-grid case__fig-grid--2">
+        <figure>
+          <img src="images/case-study/07-prototype-2.png" alt="Search field showing real-time suggestions appearing under the input." loading="lazy" />
+          <figcaption>Search suggestions surface under the "Where to?" field.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/case-study/07-prototype-3.png" alt="Checkout page showing red error states and inline validation messages." loading="lazy" />
+          <figcaption>Checkout error state: red banner + inline field highlights.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/case-study/07-prototype-4.png" alt="Mobile prototype in dark mode with sun and moon toggle icons." loading="lazy" />
+          <figcaption>Mobile dark mode: toggleable on every page.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/case-study/07-prototype-5.png" alt="Loading state shown when navigating from checkout back to the home screen." loading="lazy" />
+          <figcaption>Loading state on logo navigation.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 08 PROTOTYPE TESTING -->
+    <section class="case__section" id="proto-test">
+      <span class="case__num">08</span>
+      <h2>Prototype user testing</h2>
+      <p>
+        Three participants, four tasks each. All tasks completed.
+        Quotes ranged from "very easy" to "clear and efficient." But we kept
+        the pen running for the smaller frictions: the ones that don't block
+        completion but do erode trust.
+      </p>
+
+      <div class="findings">
+        <div class="finding">
+          <h4>Sign-in flow</h4>
+          <p>Non-functional buttons on the path to Trips caused minor confusion. <strong>Fix:</strong> simplify the sign-in path and link every interactive element.</p>
+        </div>
+        <div class="finding">
+          <h4>Top nav not updating</h4>
+          <p>P1 noticed the nav bar stayed static across pages. <strong>Fix:</strong> reflect current location and signed-in state.</p>
+        </div>
+        <div class="finding">
+          <h4>Limited search recommendations</h4>
+          <p>P2 wanted a longer recommendations list during browsing. <strong>Fix:</strong> expand to top 6 with categorized headings.</p>
+        </div>
+        <div class="finding">
+          <h4>Trips access still rough</h4>
+          <p>P3 had to start over from the home page. <strong>Fix:</strong> add multiple sign-in entry points that match user expectations.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 BUILD -->
+    <section class="case__section" id="build">
+      <span class="case__num">09</span>
+      <h2>Build &amp; responsive evaluation</h2>
+      <p>
+        From Figma into HTML, CSS, and vanilla JavaScript. Five pages, each
+        responsive from desktop down to iPhone SE (375×667). I focused on three
+        things during build: a shared header/footer pattern via a common
+        stylesheet, accessible markup, and dark-mode parity from day one.
+      </p>
+
+      <p>
+        We evaluated the responsive build at iPhone SE dimensions and surfaced
+        a small but specific set of issues, exactly the kind a real QA pass
+        catches:
+      </p>
+
+      <div class="callout callout--findings">
+        <p class="callout__label">Responsive eval: findings &amp; fixes</p>
+        <ul>
+          <li><strong>Mobile sign-in flow not surfacing.</strong> The button was rendering off-canvas on small viewports. <em>Fixed by moving sign-in into the hamburger menu.</em></li>
+          <li><strong>Trips page hamburger trapped.</strong> Tapping it grayed the screen but didn't open the menu. <em>Fixed a z-index conflict with the page overlay.</em></li>
+          <li><strong>Home listings linked to search; search listings linked to checkout.</strong> Inconsistent. <em>Standardized: listings everywhere route to booking detail, then to checkout.</em></li>
+          <li><strong>Booking confirmation modal couldn't be closed.</strong> <em>Added a clear close affordance and overlay-tap-to-dismiss.</em></li>
+        </ul>
+      </div>
+
+      <p>
+        None of these were architectural. They were the kind of small leaks
+        that pile up if you don't test at the smallest viewport early.
+      </p>
+    </section>
+
+    <!-- 10 INTERACTIONS -->
+    <section class="case__section" id="interactions">
+      <span class="case__num">10</span>
+      <h2>Search, loading, and micro-interactions</h2>
+      <p>
+        The final layer was making the interface feel <em>responsive to input</em>,
+        not just structurally responsive across devices.
+      </p>
+
+      <div class="three-up">
+        <div>
+          <h3>Client-side search suggestions</h3>
+          <p>
+            <em>(My contribution.)</em> Real-time filtering as the user types.
+            Suggestions clear on empty input. A "no results" state appears when
+            nothing matches. No round-trips to the server, no lag.
+          </p>
+        </div>
+        <div>
+          <h3>Loading indicators</h3>
+          <p>
+            A spinner appears during checkout submission and account creation,
+            so no async action leaves the user staring at an unchanged screen.
+          </p>
+        </div>
+        <div>
+          <h3>Two micro-interactions</h3>
+          <p>
+            Smooth hover states on cards and buttons + a fade-in on page load.
+            A fixed nav bar on scroll keeps key actions reachable. Each
+            animation has a job; none are decoration.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 OUTCOME -->
+    <section class="case__section" id="outcome">
+      <span class="case__num">11</span>
+      <h2>Outcome &amp; reflection</h2>
+      <p>
+        The final build hits every goal we set in the concept document:
+        standardized pricing language, persistent filter state, clearer page
+        identity, accessible dark mode on mobile, and a checkout flow with
+        live validation. Across two rounds of usability testing on the
+        wireframes and prototype (seven participants total), <strong>every
+        participant completed every task</strong>.
+      </p>
+
+      <div class="callout callout--quote">
+        <blockquote>
+          <p>"Simple, straightforward and clean."</p>
+          <cite>Tester 4, wireframe round</cite>
+        </blockquote>
+        <blockquote>
+          <p>"Layout is very familiar to other websites, didn't have to learn anything new."</p>
+          <cite>P3, prototype round</cite>
+        </blockquote>
+      </div>
+
+      <h3>What I'd change next</h3>
+      <ul class="num-list">
+        <li>Wire up a real backend so the search suggestions reflect inventory rather than a static list.</li>
+        <li>Add measurable success criteria like task completion time and error rate to the next round of testing.</li>
+        <li>Run the responsive eval on tablet breakpoints, not just desktop and SE.</li>
+      </ul>
+
+      <h3>What this project taught me</h3>
+      <p>
+        The biggest lesson wasn't a UI pattern. It was about when to act on
+        feedback. Every round of testing surfaced ten small things and three
+        big ones; the discipline was holding the line on what counted as a
+        recurring issue versus a one-off comment. I learned to write findings
+        as <em>evidence, revision, reasoning</em>, which is a habit I've
+        carried into the I-O psychology research I do with Dr. Davenport.
+      </p>
+
+      <div class="case__cta">
+        <a class="btn btn--primary" href="https://github.com/andrwgallegos/TravelWebsite" target="_blank" rel="noopener">View the code on GitHub</a>
+        <a class="btn btn--ghost" href="index.html#work">See more work</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__row">
+      <span>© 2026 Andrew Gallegos Garcia</span>
+      <span>Charlotte, NC · UNC Charlotte ’26</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

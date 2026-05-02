@@ -1,26 +1,56 @@
-# Andrew Garcia Portfolio
+# Personal Portfolio · Andrew Gallegos Garcia
 
-A static HTML/CSS/JavaScript portfolio built for GitHub Pages. The main assignment requirement is fulfilled by `case-study-travelwebsite.html`, a dedicated TravelWebsite redesign case study page.
+Live site: **https://andrwgallegos.github.io/Personal-Portfolio/**
 
-## Pages
+A static portfolio built with vanilla HTML, CSS, and JavaScript. No build step, no framework.
 
-- `index.html` — main portfolio homepage
-- `case-study-travelwebsite.html` — dedicated TravelWebsite case study
-- `assets/` — images and resume PDF
+## Structure
 
-## Deploy on GitHub Pages
+```
+.
+├── index.html          # Homepage: hero, featured case study, work grid, about, contact
+├── case-study.html     # TravelWebsite redesign case study (full narrative)
+├── style.css           # Editorial-minimal design system, light + dark mode
+├── script.js           # Sticky header, mobile menu, scroll-triggered reveals
+├── images/
+│   └── case-study/     # All case study visuals (sketches → wireframes → prototype)
+└── README.md
+```
 
-1. Create a public repository, such as `andrwgallegos.github.io` or `personal-portfolio`.
-2. Upload all files from this folder to the repository root.
-3. Go to Settings → Pages.
-4. Under Build and deployment, choose `Deploy from a branch`.
-5. Select `main` and `/root`, then save.
-6. Open the generated URL in an incognito browser and confirm the homepage and case study load correctly.
+## Local preview
 
-## Pre-submission checklist
+Any static server will do. Easiest options:
 
-- The public URL is not localhost.
-- The homepage has a clear navigation link to the case study.
-- The case study includes problem, process, testing, decisions, final product, and reflection.
-- Images load on desktop and mobile.
-- Navigation and dark mode work on mobile.
+```bash
+# Python
+python3 -m http.server 8080
+
+# Node (one-liner)
+npx serve .
+```
+
+Then open `http://localhost:8080`.
+
+## Deployment to GitHub Pages
+
+This repo is configured to publish from the `main` branch root.
+
+1. Push to `main` on `andrwgallegos/Personal-Portfolio`.
+2. In repo **Settings → Pages**, set **Source** to "Deploy from a branch," **Branch** to `main`, **Folder** to `/ (root)`.
+3. Wait ~30s for the green check on the Pages build.
+4. Live at: `https://andrwgallegos.github.io/Personal-Portfolio/`
+
+## Design notes
+
+- **Type**: Fraunces (display, serif) + Inter Tight (body, sans) + JetBrains Mono (labels). Loaded from Google Fonts with `preconnect`.
+- **Color**: Warm off-white over near-black, single burnt-sienna accent. Native dark mode via `prefers-color-scheme`.
+- **Motion**: Restrained. One staggered hero reveal on load + a single scroll-triggered fade for sections, figures, and cards. All motion respects `prefers-reduced-motion`.
+- **Accessibility**: Skip link, semantic landmarks, visible focus, reduced-motion respect, color-contrast ≥ AA.
+
+## Images
+
+Case-study visuals live in `images/case-study/`. They were extracted from the assignment documents I produced for ITIS 4180 (sketches, wireframes, prototype screenshots). Filenames are prefixed by phase (`03-sketch-*`, `05-wireframe-*`, `06-revision-*`, `07-prototype-*`).
+
+## License
+
+© 2026 Andrew Gallegos Garcia. Code is MIT; content (case study text, screenshots) is mine.

@@ -1,165 +1,284 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Andrew Garcia | AI, Data & Human-Centered Systems</title>
-  <meta name="description" content="Portfolio for Andrew Garcia, a Computer Science and Psychology student focused on AI human interaction, data analytics, UX research, and software systems." />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Andrew Gallegos Garcia · AI · HCI · Psychology</title>
+  <meta name="description" content="Portfolio of Andrew Gallegos Garcia, a Computer Science &amp; Psychology student at UNC Charlotte working at the intersection of AI, human-centered design, and data analytics." />
+  <meta name="theme-color" content="#0e0e0c" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Andrew Gallegos Garcia · AI · HCI · Psychology" />
+  <meta property="og:description" content="Computer Science &amp; Psychology student building human-centered AI and data tools." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/case-study/07-prototype-1.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314140f'/%3E%3Ctext x='16' y='21' font-family='ui-monospace,SFMono-Regular,Menlo,monospace' font-size='10' font-weight='500' text-anchor='middle' fill='%23f7f4ee' letter-spacing='0.5'%3EAGG%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
-  <header class="site-header">
-    <nav class="nav shell" aria-label="Primary navigation">
-      <a class="brand" href="index.html" aria-label="Andrew Garcia portfolio home">
-        <span class="brand-mark">AG</span>
-        <span>Andrew Garcia</span>
-      </a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Menu</button>
-      <div class="nav-menu" id="nav-menu">
-        <a href="index.html#work">Work</a>
-        <a href="case-study-travelwebsite.html">Case Study</a>
-        <a href="index.html#experience">Experience</a>
-        <a href="index.html#contact">Contact</a>
-        <button class="theme-toggle" type="button" aria-label="Toggle dark mode">◐</button>
-      </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Home">
+      <span class="brand__mark" aria-hidden="true">AGG</span>
+      <span class="brand__name">Andrew Gallegos Garcia</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-cta" href="case-study.html">Case Study</a>
     </nav>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="case-study.html">Case Study</a>
+    </div>
   </header>
 
   <main id="main">
-    <section class="hero shell section">
-      <div class="hero-copy reveal">
-        <p class="eyebrow">AI Human Interaction · Data Analytics · Psychology</p>
-        <h1>I build user-centered technical systems that make data, AI, and digital tools easier to understand and use.</h1>
-        <p class="lead">I’m a Computer Science and Psychology student at UNC Charlotte focused on the intersection of AI, UX/HCI, data analytics, and human behavior. My work connects software implementation, research, prompt engineering, healthcare technology, and process improvement.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="case-study-travelwebsite.html">View TravelWebsite Case Study</a>
-          <a class="button secondary" href="assets/documents/Andrew_Garcia_Resume.pdf" target="_blank" rel="noopener">Open Resume</a>
-        </div>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__meta">
+        <span class="tag">Portfolio · 2026</span>
+        <span class="tag tag--muted">Charlotte, NC</span>
       </div>
-      <aside class="hero-card reveal" aria-label="Portfolio focus summary">
-        <p class="card-label">Current focus</p>
-        <h2>Designing AI and data tools around real people.</h2>
-        <ul class="check-list">
-          <li>AI literacy teaching assistantship</li>
-          <li>I/O psychology research assistantship</li>
-          <li>Data automation and dashboards</li>
-          <li>Responsive UX case studies</li>
-        </ul>
-      </aside>
+
+      <h1 class="hero__title">
+        <span class="reveal">Designing systems</span>
+        <span class="reveal"><em>where people</em></span>
+        <span class="reveal">and <span class="accent">AI</span> meet.</span>
+      </h1>
+
+      <p class="hero__lede reveal">
+        I'm Andrew, a Computer Science &amp; Psychology student at UNC Charlotte
+        building human-centered tools across <strong>AI / HCI</strong>,
+        <strong>data analytics</strong>, and <strong>I-O psychology research</strong>.
+        Currently an RA in Dr. Davenport's lab, TA for AI Literacy, and a pharmacy technician.
+      </p>
+
+      <div class="hero__cta reveal">
+        <a class="btn btn--primary" href="case-study.html">Read the case study</a>
+        <a class="btn btn--ghost" href="#work">See projects</a>
+      </div>
+
+      <div class="hero__rule" aria-hidden="true"></div>
+
+      <dl class="hero__stats">
+        <div><dt>Focus</dt><dd>AI · HCI · Data</dd></div>
+        <div><dt>Graduating</dt><dd>May 2026</dd></div>
+        <div><dt>Now</dt><dd>Open to roles</dd></div>
+      </dl>
     </section>
 
-    <section class="section feature-band">
-      <div class="shell two-col">
-        <div class="reveal">
-          <p class="eyebrow">Featured case study</p>
-          <h2>TravelWebsite redesign: turning a travel-booking prototype into a clearer, testable user experience.</h2>
-        </div>
-        <div class="reveal">
-          <p>The case study documents the full redesign story: identifying unclear labels and booking-flow friction, testing paper sketches and wireframes, iterating based on feedback, and implementing a responsive HTML/CSS/JavaScript prototype with search, filters, dark mode, accessibility controls, loading states, and micro-interactions.</p>
-          <a class="text-link" href="case-study-travelwebsite.html">Read the case study →</a>
-        </div>
+    <!-- FEATURED CASE STUDY -->
+    <section class="featured" id="featured">
+      <div class="section-head">
+        <span class="kicker">Featured case study</span>
+        <h2 class="section-title">Rethinking the Expedia booking flow</h2>
       </div>
+
+      <a class="featured-card" href="case-study.html">
+        <div class="featured-card__copy">
+          <p class="featured-card__deck">
+            A 7-week redesign of Expedia.com's stay-booking experience,
+            grounded in a heuristic critique, five rounds of testing, and an iterative
+            move from paper sketches to a high-fidelity, responsive front-end build.
+          </p>
+          <ul class="featured-card__chips">
+            <li>Heuristic Eval</li>
+            <li>Lo-fi to Hi-fi</li>
+            <li>5 usability tests</li>
+            <li>Responsive HTML/CSS/JS</li>
+            <li>Micro-interactions</li>
+          </ul>
+          <span class="featured-card__cta">Read case study</span>
+        </div>
+        <div class="featured-card__art" aria-hidden="true">
+          <div class="art-stack">
+            <div class="art-stack__layer art-stack__layer--1"></div>
+            <div class="art-stack__layer art-stack__layer--2"></div>
+            <div class="art-stack__layer art-stack__layer--3"></div>
+          </div>
+        </div>
+      </a>
     </section>
 
-    <section class="section shell" id="work">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Selected projects</p>
-        <h2>Projects I want employers to see first</h2>
+    <!-- WORK GRID -->
+    <section class="work" id="work">
+      <div class="section-head">
+        <span class="kicker">Selected work</span>
+        <h2 class="section-title">Projects</h2>
       </div>
-      <div class="project-grid">
-        <article class="project-card reveal large-card">
-          <img src="assets/projects/travel-sanjuan.jpeg" alt="Travel destination card used in the TravelWebsite project" />
-          <div>
-            <p class="card-label">UX · JavaScript · Accessibility</p>
-            <h3>TravelWebsite</h3>
-            <p>Responsive travel-booking prototype with real-time search suggestions, filters, form validation, session-based interactions, dark mode, and accessibility improvements.</p>
-            <div class="tag-row"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>UX Testing</span></div>
-            <a class="text-link" href="case-study-travelwebsite.html">View case study →</a>
+
+      <ul class="work-grid">
+        <li class="work-item">
+          <div class="work-item__num">01</div>
+          <div class="work-item__body">
+            <h3>TravelWebsite: Expedia Redesign</h3>
+            <p>Group capstone in Web App Dev. Five fully responsive pages with client-side search suggestions, loading states, and form validation.</p>
+            <div class="work-item__meta">
+              <span>HTML · CSS · JavaScript</span>
+              <a href="https://github.com/andrwgallegos/TravelWebsite" target="_blank" rel="noopener">GitHub</a>
+            </div>
           </div>
-        </article>
-        <article class="project-card reveal">
-          <div>
-            <p class="card-label">Django · TMDB API · Team project</p>
-            <h3>DashXR</h3>
-            <p>Movie-discovery application built with Django, SQLite, and TMDB API integration. Features included profiles, trailer viewing, content filtering, and watchlist management.</p>
-            <div class="tag-row"><span>Python</span><span>Django</span><span>SQLite</span><span>API</span></div>
+        </li>
+
+        <li class="work-item">
+          <div class="work-item__num">02</div>
+          <div class="work-item__body">
+            <h3>DashXR: XR Dashboard (group)</h3>
+            <p>Collaborative project building an immersive dashboard interface. Contributed to UI components, data integration, and front-end logic.</p>
+            <div class="work-item__meta">
+              <span>Group project</span>
+              <a href="https://github.com/sadie-hollenack/dashxr" target="_blank" rel="noopener">GitHub</a>
+            </div>
           </div>
-        </article>
-        <article class="project-card reveal">
-          <div>
-            <p class="card-label">FastAPI · Database Design</p>
+        </li>
+
+        <li class="work-item">
+          <div class="work-item__num">03</div>
+          <div class="work-item__body">
             <h3>Online Restaurant Ordering System</h3>
-            <p>Backend-focused ordering system with models, schemas, routers, and database design for menu items, orders, customers, payments, promotions, and reviews.</p>
-            <div class="tag-row"><span>Python</span><span>FastAPI</span><span>SQL</span><span>Testing</span></div>
+            <p>Python ordering system: menu management, cart logic, and a clean separation between order data and UI.</p>
+            <div class="work-item__meta">
+              <span>Python</span>
+              <a href="https://github.com/andrwgallegos/online-restaurant-ordering-system" target="_blank" rel="noopener">GitHub</a>
+            </div>
           </div>
-        </article>
-        <article class="project-card reveal">
-          <div>
-            <p class="card-label">C# · Personal wellness</p>
+        </li>
+
+        <li class="work-item">
+          <div class="work-item__num">04</div>
+          <div class="work-item__body">
             <h3>MoodTracker.WinForms</h3>
-            <p>Desktop application exploring personal tracking, interface design, and structured user input through a Windows Forms project.</p>
-            <div class="tag-row"><span>C#</span><span>WinForms</span><span>UI</span></div>
+            <p>C# desktop app for tracking mood entries over time, drawing on the psychology side of my degree to design a low-friction logging flow.</p>
+            <div class="work-item__meta">
+              <span>C# · WinForms</span>
+              <a href="https://github.com/andrwgallegos/MoodTracker.WinForms" target="_blank" rel="noopener">GitHub</a>
+            </div>
           </div>
-        </article>
-        <article class="project-card reveal">
-          <div>
-            <p class="card-label">HTML · Team site</p>
+        </li>
+
+        <li class="work-item">
+          <div class="work-item__num">05</div>
+          <div class="work-item__body">
             <h3>GroupWebpage</h3>
-            <p>Collaborative static webpage project focused on responsive layout, clear content structure, and front-end fundamentals.</p>
-            <div class="tag-row"><span>HTML</span><span>CSS</span><span>Collaboration</span></div>
+            <p>Early collaborative HTML/CSS group site that became the structural groundwork for the TravelWebsite capstone.</p>
+            <div class="work-item__meta">
+              <span>HTML · CSS</span>
+              <a href="https://github.com/andrwgallegos/GroupWebpage" target="_blank" rel="noopener">GitHub</a>
+            </div>
           </div>
-        </article>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="section-head">
+        <span class="kicker">About</span>
+        <h2 class="section-title">Computer Science <em>×</em> Psychology.</h2>
+      </div>
+
+      <div class="about__grid">
+        <div class="about__lede">
+          <p>
+            My work sits at the intersection of <strong>AI, human-centered design,
+            and applied psychology</strong>. I study how people actually use systems:
+            what confuses them, what slows them down, what they trust, and I use that
+            to shape the things I build.
+          </p>
+          <p>
+            Right now I'm splitting time between a <strong>research
+            assistantship in Dr. Meghan Davenport's I-O lab</strong> (developing a
+            measure of Perceived Organizational Longevity and an AI chatbot for
+            retirement planning) and a <strong>teaching assistantship for AI
+            Literacy</strong> under Dr. Yash Tadimalla. Before that I spent six
+            months as an <strong>IT Intern at Insight Carolinas</strong>, building
+            Power BI dashboards, Power Automate flows, and SQL-backed
+            HIPAA-compliant reporting.
+          </p>
+        </div>
+
+        <aside class="about__side">
+          <h3>Currently</h3>
+          <ul class="rows">
+            <li><span>Research Assistant</span><span>Dr. Davenport, UNCC</span></li>
+            <li><span>Teaching Assistant</span><span>ITCS 3050: AI Literacy</span></li>
+            <li><span>Pharmacy Tech</span><span>Walmart</span></li>
+          </ul>
+
+          <h3>Previously</h3>
+          <ul class="rows">
+            <li><span>IT Intern</span><span>Insight Carolinas, Aug to Dec 2025</span></li>
+          </ul>
+
+          <h3>Toolkit</h3>
+          <p class="toolkit">
+            Python · JavaScript · Java · C# · SQL · R · VBA · Power BI · Power Automate ·
+            Figma · Qualtrics · SPSS · Snowflake · Git · Excel/Macros · HTML/CSS · APIs
+          </p>
+        </aside>
       </div>
     </section>
 
-    <section class="section shell" id="experience">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Experience</p>
-        <h2>Where AI, psychology, data, and implementation meet</h2>
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <div class="section-head">
+        <span class="kicker">Contact</span>
+        <h2 class="section-title">Let's talk.</h2>
       </div>
-      <div class="timeline">
-        <article class="timeline-item reveal">
-          <span>Jan 2026 – May 2026</span>
-          <h3>Research Assistant · Dr. Meghan Davenport Research Assistantship</h3>
-          <p>Supported I/O psychology research on perceived organizational longevity and retirement-planning interventions, including literature review, interviews, item generation, survey design, Qualtrics work, and data analysis. Also aided development of materials for an AI-powered chatbot intervention for older adults planning retirement.</p>
-        </article>
-        <article class="timeline-item reveal">
-          <span>Spring 2026</span>
-          <h3>Teaching Assistant · AI Literacy ITCS 3050</h3>
-          <p>Supported 30 students in AI literacy, responsible prompt engineering, weekly assignments, midterm project grading, and final Teachable Machine project phases. Created prompt guides and supported students one-on-one as they learned to use AI as a mentor, assistant, and preparation tool.</p>
-        </article>
-        <article class="timeline-item reveal">
-          <span>Aug 2025 – Dec 2025</span>
-          <h3>Information Technology Intern · Insight Carolinas</h3>
-          <p>Maintained Power BI dashboards, built Power Automate workflows, supported Microsoft 365 and SharePoint troubleshooting, and worked with healthcare data in HIPAA-aware environments.</p>
-        </article>
-        <article class="timeline-item reveal">
-          <span>May 2024 – Jul 2024</span>
-          <h3>Data Intelligence Intern · Foodbuy USA / Compass Group</h3>
-          <p>Automated data-cleaning workflows for 30,000+ customer names using Excel VBA, fuzzy matching, and structured review processes while gaining exposure to Power Query, Power BI, Snowflake, Syndigo, and supply-chain data systems.</p>
-        </article>
-      </div>
-    </section>
 
-    <section class="section shell contact-panel reveal" id="contact">
-      <div>
-        <p class="eyebrow">Contact</p>
-        <h2>Open to AI, data, UX/HCI, software, and IT automation opportunities.</h2>
-        <p>I’m especially interested in roles where technical systems have to be usable, ethical, explainable, and grounded in human needs.</p>
-      </div>
-      <div class="contact-actions">
-        <a class="button primary" href="mailto:agalleg6@charlotte.edu">Email me</a>
-        <a class="button secondary" href="https://www.linkedin.com/in/andrew-gallegos-garcia" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="button secondary" href="https://github.com/andrwgallegos" target="_blank" rel="noopener">GitHub</a>
-      </div>
+      <p class="contact__lede">
+        Open to roles in <strong>AI / HCI research</strong>, <strong>data analytics</strong>,
+        <strong>UX research</strong>, <strong>AI product</strong>, and
+        <strong>software engineering</strong>. Charlotte-based, open to remote.
+      </p>
+
+      <ul class="contact__list">
+        <li>
+          <span class="contact__label">Email</span>
+          <a href="mailto:agalleg6@charlotte.edu">agalleg6@charlotte.edu</a>
+        </li>
+        <li>
+          <span class="contact__label">LinkedIn</span>
+          <a href="https://www.linkedin.com/in/andrew-gallegos-garcia" target="_blank" rel="noopener">andrew-gallegos-garcia</a>
+        </li>
+        <li>
+          <span class="contact__label">GitHub</span>
+          <a href="https://github.com/andrwgallegos" target="_blank" rel="noopener">andrwgallegos</a>
+        </li>
+        <li>
+          <span class="contact__label">Location</span>
+          <span>Charlotte, NC</span>
+        </li>
+      </ul>
     </section>
   </main>
 
-  <footer class="footer shell">
-    <p>© <span id="year"></span> Andrew Garcia. Built with HTML, CSS, and JavaScript for GitHub Pages.</p>
+  <footer class="site-footer">
+    <div class="site-footer__row">
+      <span>© 2026 Andrew Gallegos Garcia</span>
+      <span>Charlotte, NC · UNC Charlotte ’26</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
